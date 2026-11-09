@@ -159,18 +159,14 @@ describe('Expandable Section', () => {
       for (const variant of variantsWithSecondaryContent) {
         test(`${variant} variant`, () => {
           const withoutSecondary = renderExpandableSection({ headerText: 'Test Header', variant });
-          expect(withoutSecondary.findHeader().getElement()).toHaveClass(
-            styles['wrapper-not-expanded-without-actions']
-          );
+          expect(withoutSecondary.findHeader().getElement()).toHaveClass(styles['wrapper-without-actions']);
 
           const withSecondary = renderExpandableSection({
             headerText: 'Test Header',
             variant,
             headerSecondaryContent: <Button>Interactive</Button>,
           });
-          expect(withSecondary.findHeader().getElement()).not.toHaveClass(
-            styles['wrapper-not-expanded-without-actions']
-          );
+          expect(withSecondary.findHeader().getElement()).not.toHaveClass(styles['wrapper-without-actions']);
         });
       }
     });

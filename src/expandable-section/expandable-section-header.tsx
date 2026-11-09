@@ -563,10 +563,9 @@ export const ExpandableSectionHeader = ({
           className,
           wrapperClassName,
           expanded && styles.expanded,
-          !expanded &&
-            (!headerActions || headerDescription) &&
+          (!headerActions || headerDescription) &&
             !(headerSecondaryContent && variantSupportsHeaderSecondaryContent(variant)) &&
-            styles['wrapper-not-expanded-without-actions']
+            styles['wrapper-without-actions']
         )}
         descriptionId={descriptionId}
         headerDescription={headerDescription}
